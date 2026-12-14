@@ -95,6 +95,7 @@
         }
         .details { padding: 20px; }
         .category { font-size: 10px; letter-spacing: 2px; color: #a36d68; }
+        .best-seller-badge { display: inline-block; margin-top: 8px; padding: 6px 10px; border-radius: 18px; background: #ee9299; color: #26191b; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
         h2 { font: 600 24px 'Playfair Display', serif; margin: 9px 0; overflow-wrap: anywhere; }
         .description { color: #796664; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
         .price { font-weight: 700; margin: 14px 0; }
@@ -126,12 +127,29 @@
             .products { grid-template-columns: 1fr; }
             .product img, .no-image { height: 250px; }
         }
+            /* Palet mengikuti halaman Home. */
+        body { background: #fff0ee; color: #26191b; }
+        header { background: #ffdada; border-color: #ffbdbd; }
+        header a { color: #26191b; }
+        .intro, .count, .description, footer { color: #735c5e; }
+        .btn { background: #ff9d9d; color: #26191b; }
+        .btn:hover { background: #ee9299; color: #26191b; }
+        .btn-light { background: #ffe9e7; }
+        .product, .empty { background: #ffe7e5; border-color: #f0b5b5; }
+        .product img, .no-image { background: #ffbdbd; }
+        .no-image, .category { color: #a74f5a; }
+        .best-seller-badge { background: #ff9d9d; color: #26191b; }
+        .delete { background: #ffe9e7; color: #a74f5a; }
+        .delete:hover { background: #ffc3c3; color: #26191b; }
+        .empty { border-color: #f0b5b5; }
+        .home-button { display:inline-flex; align-items:center; gap:18px; background:#ff9d9d; padding:13px 20px; border-radius:30px; font:600 13px 'DM Sans',sans-serif; color:#26191b; text-decoration:none; transition:transform .2s,background .2s; }
+        .home-button:hover { transform:translateY(-2px); background:#e98790; color:#26191b; }
     </style>
 </head>
 <body>
 <header>
+    <a class="home-button" href="/admin/dashboard">Kembali</a>
     <div class="logo">Yn Hijab Fashion</div>
-    <a href="/admin/dashboard">← Kembali ke Dashboard</a>
 </header>
 
 <main>
@@ -170,6 +188,7 @@
                     <div class="category">
                         {{ $product->category ?: 'YN COLLECTION' }}
                     </div>
+                    @if($product->best_seller)<span class="best-seller-badge">Best Seller</span>@endif
 
                     <h2>{{ $product->name }}</h2>
 
@@ -182,6 +201,7 @@
                     </div>
 
                     <div class="actions">
+                        <a class="btn btn-light" href="{{ route('admin.products.edit', $product) }}">Edit</a>
                         <form class="delete-form"
                               action="/admin/products/{{ $product->id }}"
                               method="POST"

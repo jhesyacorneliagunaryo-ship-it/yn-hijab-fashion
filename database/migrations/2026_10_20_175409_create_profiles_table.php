@@ -18,22 +18,4 @@ public function up(): void
 }
 
 
-public function edit(Profile $profile)
-{
-    return view('admin-profile-edit', compact('profile'));
-}
-
-public function update(Request $request, Profile $profile)
-{
-    $request->validate([
-        'title' => 'required|max:255',
-        'description' => 'required',
-    ]);
-
-    $profile->update($request->only('title', 'description'));
-
-    return redirect('/admin/profiles')
-        ->with('success', 'Konten berhasil diperbarui!');
-}
-
 };

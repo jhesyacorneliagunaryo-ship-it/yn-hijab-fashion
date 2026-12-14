@@ -1,0 +1,70 @@
+/* Shared navigation style for all public pages. */
+header nav,
+.site-header nav,
+.nav-links,
+.nav {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+header nav a,
+.site-header nav a,
+.nav-links a,
+.nav a {
+    box-sizing: border-box;
+    display: inline-flex;
+    width: 96px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 24px;
+    background: #f6c5c7;
+    color: #38272a;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 12px !important;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .2s ease, transform .2s ease;
+}
+header nav a:hover,
+.site-header nav a:hover,
+.nav-links a:hover,
+.nav a:hover,
+header nav a.active,
+.site-header nav a.active,
+.nav-links a.active,
+.nav a.active,
+header nav a[aria-current="page"],
+.site-header nav a[aria-current="page"],
+.nav-links a[aria-current="page"],
+.nav a[aria-current="page"] {
+    background: #ed858c;
+    color: #38272a;
+}
+header nav a:focus-visible,
+.site-header nav a:focus-visible,
+.nav-links a:focus-visible,
+.nav a:focus-visible {
+    outline: 2px solid #26191b;
+    outline-offset: 2px;
+}
+@media (max-width: 760px) {
+    header nav,
+    .site-header nav,
+    .nav-links,
+    .nav {
+        gap: 6px;
+    }
+    header nav a,
+    .site-header nav a,
+    .nav-links a,
+    .nav a {
+        width: 86px !important;
+        height: 38px !important;
+    }
+}

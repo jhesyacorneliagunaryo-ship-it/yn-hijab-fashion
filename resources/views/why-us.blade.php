@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffdada">
     <title>Why Us | Yn Hijab Fashion</title>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -16,14 +17,14 @@
         }
 
         :root {
-            --pink-bg: #fff0f5;
-            --pink-soft: #ffe0eb;
-            --pink-medium: #ffb6d0;
-            --pink-dark: #ff8fb5;
-            --pink-hover: #f46f9e;
-            --text: #4a2937;
-            --muted: #856575;
-            --white: #ffffff;
+            --pink-bg: #fff0ee;
+            --pink-soft: #ffc3c3;
+            --pink-medium: #ffc3c3;
+            --pink-dark: #ee9299;
+            --pink-hover: #e98790;
+            --text: #26191b;
+            --muted: #735c5e;
+            --white: #fffdfc;
         }
 
         body {
@@ -41,9 +42,9 @@
             align-items: center;
             gap: 20px;
             padding: 18px 7%;
-            background: rgba(255, 240, 245, .96);
+            background: rgba(255, 218, 218, .97);
             backdrop-filter: blur(12px);
-            border-bottom: 1px solid #ffd1e1;
+            border-bottom: 1px solid #efd3d4;
         }
 
         .logo {
@@ -77,7 +78,7 @@
         .hero {
             text-align: center;
             padding: 85px 7%;
-            background: linear-gradient(135deg, #fff0f5, #ffd6e5, #ffc2d8);
+            background: linear-gradient(135deg, #ffdada, #ffc3c3, #ee9299);
         }
 
         .eyebrow {
@@ -107,7 +108,7 @@
         .main-section {
             padding: 70px 7%;
             text-align: center;
-            background: #fff8fa;
+            background: #fffdfc;
         }
 
         .section-title {
@@ -135,15 +136,15 @@
             padding: 38px 25px;
             border-radius: 24px;
             background: var(--white);
-            border: 1px solid #ffd3e2;
-            box-shadow: 0 8px 25px rgba(244, 111, 158, .10);
+            border: 1px solid #efd3d4;
+            box-shadow: 0 8px 25px rgba(38, 25, 27, .08);
             transition: .3s;
         }
 
         .card:hover {
             transform: translateY(-7px);
-            background: #ffe5ee;
-            box-shadow: 0 15px 30px rgba(244, 111, 158, .18);
+            background: #ffc3c3;
+            box-shadow: 0 15px 30px rgba(38, 25, 27, .12);
         }
 
         .card-icon {
@@ -170,7 +171,7 @@
 
         .closing-section {
             padding: 60px 7%;
-            background: linear-gradient(135deg, #ffb6d0, #ffc9dc);
+            background: linear-gradient(135deg, #ffc3c3, #ee9299);
             text-align: center;
         }
 
@@ -184,7 +185,7 @@
             margin: auto;
             font-size: 14px;
             line-height: 1.9;
-            color: #634e50;
+            color: #26191b;
         }
 
         .closing-link {
@@ -192,7 +193,7 @@
             margin-top: 25px;
             padding: 12px 25px;
             border-radius: 30px;
-            background: #ffffff;
+            background: #fffdfc;
             color: var(--text);
             text-decoration: none;
             font-size: 13px;
@@ -202,12 +203,12 @@
 
         .closing-link:hover {
             background: var(--pink-hover);
-            color: white;
+            color: var(--text);
         }
 
         footer {
             padding: 30px 7%;
-            background: #ffe0eb;
+            background: #ffc3c3;
             text-align: center;
             font-size: 13px;
             color: var(--muted);
@@ -255,13 +256,16 @@
                 padding: 50px 6%;
             }
         }
+            h1, h2 { color: #EE9299; }
+        .hero .eyebrow, .hero h1, .main-section .eyebrow, .main-section .section-title, .closing-section h2 { color: #000000; }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/site-nav.css') }}">
 </head>
 
 <body>
 
 <header>
-    <a class="logo" href="{{ route('home') }}">Yn Hijab Fashion</a>
+    <a class="logo" href="{{ route('home') }}">{{ $siteSettings['brand_name'] }}</a>
 
     <nav>
         <a href="{{ route('home') }}">Home</a>
@@ -269,6 +273,7 @@
         <a href="{{ route('collection') }}">Collection</a>
         <a class="active" href="{{ route('why-us') }}">Why Us</a>
         <a href="{{ route('contact') }}">Contact</a>
+        <a href="{{ route('owner') }}">Owner</a>
     </nav>
 </header>
 
@@ -291,12 +296,10 @@
 
         <div class="eyebrow">OUR ADVANTAGES</div>
 
-        <h2 class="section-title">What Makes Us Special?</h2>
+        <h2 class="section-title">{{ $contents['why_us']->subtitle ?? 'What Makes Us Special?' }}</h2>
 
         <p class="section-description">
-            Kami percaya bahwa setiap detail memiliki arti.
-            Karena itu, kami menghadirkan pilihan yang mengutamakan
-            kenyamanan dan keindahan.
+            {{ $contents['why_us']->body ?? 'Kami percaya bahwa setiap detail memiliki arti. Karena itu, kami menghadirkan pilihan yang mengutamakan kenyamanan dan keindahan.' }}
         </p>
 
         <div class="cards">
@@ -334,12 +337,10 @@
     </section>
 
     <section class="closing-section">
-        <h2>Find Your Elegance</h2>
+        <h2>{{ $contents['why_us']->title ?? 'Find Your Elegance' }}</h2>
 
         <p>
-            Lengkapi penampilanmu dengan koleksi Yn Hijab Fashion.
-            Temukan pilihan favoritmu dan jadikan setiap penampilan
-            lebih istimewa.
+            Lengkapi penampilanmu dengan koleksi Yn Hijab Fashion. Temukan pilihan favoritmu dan jadikan setiap penampilan lebih istimewa.
         </p>
 
         <a href="{{ route('collection') }}" class="closing-link">

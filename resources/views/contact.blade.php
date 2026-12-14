@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffdada">
     <title>Contact | Yn Hijab Fashion</title>
 
     <style>
@@ -12,8 +13,8 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: #fffafa;
-            color: #493638;
+            background: #FFDADA;
+            color: #26191b;
         }
 
         header {
@@ -23,11 +24,11 @@
             flex-wrap: wrap;
             gap: 15px;
             padding: 20px 5%;
-            background: #FFDADA;
+            background: #ffdada;
         }
 
         .logo {
-            color: #493638;
+            color: #26191b;
             text-decoration: none;
             font-weight: bold;
             font-size: 22px;
@@ -41,7 +42,7 @@
 
         nav a {
             text-decoration: none;
-            color: #493638;
+            color: #26191b;
             padding: 10px 13px;
             border-radius: 25px;
             font-size: 13px;
@@ -49,7 +50,7 @@
         }
 
         nav a:hover, nav a.active {
-            background: #FF969B;
+            background: #EE9299;
         }
 
         main {
@@ -60,7 +61,7 @@
         }
 
         h1 {
-            color: #b76570;
+            color: #26191b;
             font-size: 42px;
         }
 
@@ -77,12 +78,12 @@
 
         .contact-card {
             padding: 28px 18px;
-            background: #fff0f0;
+            background: #FFC3C3;
             border-radius: 18px;
         }
 
         .contact-card h2 {
-            color: #b76570;
+            color: #EE9299;
         }
 
         .contact-card a {
@@ -90,8 +91,8 @@
             margin-top: 10px;
             padding: 10px 18px;
             border-radius: 25px;
-            background: #FF969B;
-            color: #493638;
+            background: #EE9299;
+            color: #26191b;
             text-decoration: none;
             font-weight: bold;
         }
@@ -99,7 +100,7 @@
         footer {
             text-align: center;
             padding: 25px;
-            background: #FFDADA;
+            background: #ffdada;
         }
 
         @media (max-width: 600px) {
@@ -107,11 +108,12 @@
             h1 { font-size: 32px; }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/site-nav.css') }}">
 </head>
 
 <body>
 <header>
-    <a class="logo" href="{{ route('home') }}">Yn Hijab Fashion</a>
+    <a class="logo" href="{{ route('home') }}">{{ $siteSettings['brand_name'] }}</a>
 
     <nav>
         <a href="{{ route('home') }}">Home</a>
@@ -119,41 +121,28 @@
         <a href="{{ route('collection') }}">Collection</a>
         <a href="{{ route('why-us') }}">Why Us</a>
         <a class="active" href="{{ route('contact') }}">Contact</a>
+        <a href="{{ route('owner') }}">Owner</a>
     </nav>
 </header>
 
 <main>
-    <h1>Contact Us</h1>
+    <h1>{{ $contents['contact_intro']->title ?? 'Contact Us' }}</h1>
 
     <p class="intro">
-        Yuk, terhubung dengan Yn Hijab Fashion melalui media sosial kami!
-        Klik pilihan di bawah untuk mengunjungi akun kami.
+        {{ $contents['contact_intro']->body ?? 'Yuk, terhubung dengan Yn Hijab Fashion melalui media sosial kami! Klik pilihan di bawah untuk mengunjungi akun kami.' }}
     </p>
 
     <div class="contacts">
-        <div class="contact-card">
-            <h2>Instagram</h2>
-            <p>Ikuti kabar dan koleksi terbaru kami.</p>
-            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">
-                Kunjungi Instagram
-            </a>
-        </div>
-
-        <div class="contact-card">
-            <h2>TikTok</h2>
-            <p>Lihat konten dan inspirasi fashion hijab.</p>
-            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">
-                Kunjungi TikTok
-            </a>
-        </div>
-
-        <div class="contact-card">
-            <h2>WhatsApp</h2>
-            <p>Hubungi kami melalui WhatsApp.</p>
-            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">
-                Hubungi WhatsApp
-            </a>
-        </div>
+        @foreach(['contact_instagram', 'contact_tiktok', 'contact_whatsapp'] as $section)
+            @php($contact = $contents[$section] ?? null)
+            @if($contact)
+            <div class="contact-card">
+                <h2>{{ $contact->title }}</h2>
+                <p>{{ $contact->subtitle }}</p>
+                <a href="{{ $contact->url ?: '#' }}" target="_blank" rel="noopener noreferrer">{{ $contact->body }}</a>
+            </div>
+            @endif
+        @endforeach
     </div>
 </main>
 

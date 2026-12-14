@@ -15,6 +15,11 @@ protected $fillable = [
     'price',
     'category',
     'image',
+    'best_seller',
 ];
+
+    protected $casts = [
+        'best_seller' => 'boolean',
+    ];
 
 }

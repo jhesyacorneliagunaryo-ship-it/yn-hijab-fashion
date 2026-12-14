@@ -1,709 +1,200 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yn Hijab Fashion | Elegance in Every Thread</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffd9d9">
+    <meta name="description" content="YN Hijab Fashion menghadirkan hijab premium yang elegan dan nyaman untuk setiap hari.">
+    <title>YN Hijab Fashion — Elegance in Every Thread</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/site-nav.css') }}">
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        :root {
-            --pink-bg: #fff5f3;
-            --pink-soft: #ffe4e3;
-            --pink-medium: #f5c9ca;
-            --pink-dark: #d8a0a6;
-            --pink-hover: #c88791;
-            --text: #38272a;
-            --muted: #806b6b;
-            --white: #fffdfb;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 100px;
-        }
-
-        body {
-            margin: 0;
-            background: var(--pink-bg);
-            color: var(--text);
-            font-family: 'DM Sans', sans-serif;
-        }
-
-        a {
-            color: inherit;
-        }
-
-        /* NAVBAR */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 17px 6%;
-            background: rgba(255, 245, 243, 0.97);
-            border-bottom: 1px solid #efd5d3;
-            backdrop-filter: blur(12px);
-        }
-
-        .admin-logo {
-            text-decoration: none;
-            flex-shrink: 0;
-        }
-
-        .logo {
-            font: 700 25px 'Playfair Display', serif;
-            color: var(--text);
-            transition: color 0.2s;
-        }
-
-        .admin-logo:hover .logo {
-            color: var(--pink-hover);
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 7px;
-        }
-
-        nav a {
-            padding: 10px 15px;
-            border-radius: 25px;
-            color: var(--text);
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            transition: 0.25s ease;
-        }
-
-        nav a:hover,
-        nav a.active {
-            background: var(--pink-dark);
-            color: white;
-        }
-
-        /* HERO */
-        .hero {
-            min-height: 440px;
-            display: flex;
-            align-items: center;
-            padding: 70px 8%;
-            background:
-                radial-gradient(circle at 85% 30%, #f6d1d1 0, transparent 28%),
-                linear-gradient(120deg, #fff5f3, #ffe4e3);
-        }
-
-        .hero-content {
-            max-width: 650px;
-        }
-
-        .eyebrow {
-            font-size: 11px;
-            letter-spacing: 4px;
-            line-height: 1.8;
-            color: #a36d73;
-            font-weight: 700;
-        }
-
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-        }
-
-        .hero h1 {
-            margin: 18px 0;
-            font-size: clamp(45px, 7vw, 76px);
-            line-height: 1.08;
-            font-weight: 700;
-        }
-
-        .hero p {
-            max-width: 490px;
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.9;
-        }
-
-        .hero-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 27px;
-        }
-
-        .pill {
-            display: inline-block;
-            padding: 13px 21px;
-            border-radius: 30px;
-            background: var(--pink-dark);
-            color: white;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: 600;
-            transition: 0.25s ease;
-        }
-
-        .pill:hover {
-            background: var(--pink-hover);
-            transform: translateY(-2px);
-        }
-
-        .pill.secondary {
-            background: var(--white);
-            color: var(--text);
-            border: 1px solid #e8c4c4;
-        }
-
-        .pill.secondary:hover {
-            background: var(--pink-soft);
-        }
-
-        /* GENERAL SECTION */
-        .section {
-            padding: 65px 6%;
-        }
-
-        .section-heading {
-            margin-bottom: 35px;
-            text-align: center;
-        }
-
-        .section-heading h2,
-        .benefits-heading h2 {
-            margin: 9px 0;
-            font-size: clamp(30px, 4vw, 42px);
-        }
-
-        .section-heading p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        /* PRODUCTS */
-        .collection {
-            background: #f5d0d0;
-        }
-
-        .count {
-            margin-top: 10px;
-            color: #795b5d;
-            font-size: 12px;
-        }
-
-        .products {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 24px;
-            max-width: 1150px;
-            margin: 0 auto;
-        }
-
-        .product {
-            min-width: 0;
-            overflow: hidden;
-            border: 1px solid #ebc6c6;
-            border-radius: 20px;
-            background: var(--white);
-            transition: transform 0.25s, box-shadow 0.25s;
-        }
-
-        .product:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(110, 65, 65, 0.10);
-        }
-
-        .product img,
-        .placeholder {
-            display: block;
-            width: 100%;
-            height: 240px;
-            object-fit: cover;
-            background: #f4d5d4;
-        }
-
-        .placeholder {
-            display: grid;
-            place-items: center;
-            padding: 15px;
-            color: #89676a;
-            font: 20px 'Playfair Display', serif;
-            text-align: center;
-        }
-
-        .product-details {
-            padding: 20px;
-        }
-
-        .look {
-            color: #a36d73;
-            font-size: 10px;
-            letter-spacing: 2px;
-            font-weight: 700;
-        }
-
-        .product h3 {
-            margin: 9px 0;
-            font-size: 23px;
-            overflow-wrap: anywhere;
-        }
-
-        .product p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.8;
-            overflow-wrap: anywhere;
-        }
-
-        .price {
-            margin-top: 15px;
-            color: #a15e68;
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .empty {
-            grid-column: 1 / -1;
-            padding: 55px 20px;
-            border: 1px dashed #d7a6a9;
-            border-radius: 20px;
-            background: var(--white);
-            text-align: center;
-        }
-
-        .empty h3 {
-            font-size: 27px;
-        }
-
-        .empty p {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.8;
-        }
-
-        /* BENEFITS */
-        .benefits {
-            background: var(--pink-bg);
-        }
-
-        .benefits-heading {
-            margin-bottom: 35px;
-            text-align: center;
-        }
-
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 18px;
-            max-width: 1150px;
-            margin: 0 auto;
-        }
-
-        .benefit-card {
-            padding: 28px 18px;
-            border: 1px solid #efd3d2;
-            border-radius: 20px;
-            background: var(--white);
-            text-align: center;
-            transition: transform 0.25s;
-        }
-
-        .benefit-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .benefit-icon {
-            display: grid;
-            place-items: center;
-            width: 53px;
-            height: 53px;
-            margin: 0 auto 15px;
-            border-radius: 50%;
-            background: var(--pink-soft);
-            font-size: 23px;
-        }
-
-        .benefit-card h3 {
-            margin: 8px 0;
-            font-size: 19px;
-        }
-
-        .benefit-card p {
-            margin: 0;
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.8;
-        }
-
-        /* FOOTER */
-        .contact {
-            padding: 55px 6% 25px;
-            background: #e6b9bc;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1.3fr 0.8fr 0.8fr 1fr;
-            gap: 30px;
-            max-width: 1150px;
-            margin: 0 auto;
-            padding-bottom: 35px;
-        }
-
-        .footer-brand h2 {
-            margin: 0 0 12px;
-            font-size: 29px;
-        }
-
-        .footer-brand p,
-        .footer-column p {
-            color: #594344;
-            font-size: 12px;
-            line-height: 1.9;
-        }
-
-        .footer-column h3 {
-            margin: 4px 0 14px;
-            font: 700 16px 'DM Sans', sans-serif;
-        }
-
-        .footer-column a {
-            display: block;
-            width: fit-content;
-            margin: 10px 0;
-            color: #493638;
-            text-decoration: none;
-            font-size: 12px;
-        }
-
-        .footer-column a:hover {
-            color: #8e515c;
-            text-decoration: underline;
-        }
-
-        .copyright {
-            padding-top: 20px;
-            border-top: 1px solid rgba(80, 40, 40, 0.2);
-            text-align: center;
-            color: #594344;
-            font-size: 12px;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 900px) {
-            header {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            nav {
-                justify-content: flex-start;
-            }
-
-            .products {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .benefits-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .footer-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 520px) {
-            header {
-                padding: 15px 5%;
-            }
-
-            .logo {
-                font-size: 22px;
-            }
-
-            nav {
-                gap: 3px;
-            }
-
-            nav a {
-                padding: 8px 10px;
-                font-size: 11px;
-            }
-
-            .hero {
-                min-height: 390px;
-                padding: 50px 6%;
-            }
-
-            .hero h1 {
-                font-size: 49px;
-            }
-
-            .section {
-                padding: 45px 5%;
-            }
-
-            .products {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .product img,
-            .placeholder {
-                height: 260px;
-            }
-
-            .benefits-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 10px;
-            }
-
-            .benefit-card {
-                padding: 20px 10px;
-            }
-
-            .benefit-card h3 {
-                font-size: 16px;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 25px 15px;
-            }
-
-            .footer-brand h2 {
-                font-size: 23px;
-            }
-        }
+        :root{--editor-bg:{{ $settings['color_bg'] }};--editor-section:{{ $settings['color_section'] }};--editor-accent:{{ $settings['color_accent'] }};--editor-text:{{ $settings['color_text'] }}}
+        body{background:var(--editor-bg);color:var(--editor-text)}
+        .site-header,.hero,.difference{background-color:var(--editor-bg)}
+        .collection,.feature-card,.about-section{background-color:var(--editor-section)}
+        .site-footer,.button,.best-seller-badge,.nav-links a.active{background-color:var(--editor-accent)}
+        .hero h1,.section-heading h2,.about-copy h2,.owner-copy h2{color:var(--editor-text)}
+        .hero-actions{display:flex;align-items:center;gap:22px;margin-top:20px}
+        .hero-with-image{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:28px;min-height:390px}
+        .hero-with-image .hero-art{display:block;height:300px}
+        @media(max-width:680px){.hero-with-image{display:grid;grid-template-columns:1fr;gap:10px}.hero-with-image .hero-art{display:block;height:230px}.hero-actions{flex-wrap:wrap}}
     </style>
 </head>
-
 <body>
-
-<header>
-    <a href="{{ route('admin.login.form') }}" class="admin-logo">
-        <span class="logo">Yn Hijab Fashion</span>
+<header class="site-header" id="home">
+    <a class="brand" href="{{ route('admin.login.form') }}" aria-label="Masuk Admin {{ $settings['brand_name'] }}" title="Login Admin">
+        <img src="{{ str_starts_with($settings['brand_logo'], 'images/') ? asset($settings['brand_logo']) : asset('storage/'.$settings['brand_logo']) }}" alt="">
+        <span><strong>{{ $settings['brand_name'] }}</strong><small>{{ $settings['brand_tagline'] }}</small></span>
     </a>
-
-    <nav>
-        <a href="{{ route('home') }}" class="active">Home</a>
+    <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav-links" aria-label="Navigasi utama">
+        <a class="active" href="{{ url('/') }}">Home</a>
         <a href="{{ route('about') }}">About</a>
         <a href="{{ route('collection') }}">Collection</a>
         <a href="{{ route('why-us') }}">Why Us</a>
         <a href="{{ route('contact') }}">Contact</a>
+        <a href="{{ route('owner') }}">Owner</a>
     </nav>
 </header>
 
 <main>
-
-    <!-- HERO -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="eyebrow">NEW COLLECTION {{ date('Y') }}</div>
-
-            <h1>
-                Elegance<br>
-                Meets<br>
-                Modesty
-            </h1>
-
-            <p>
-                Yn Hijab Fashion menghadirkan koleksi hijab pilihan
-                dengan desain elegan, bahan berkualitas, dan nyaman
-                digunakan untuk aktivitas sehari-hari.
-            </p>
-
-            <div class="hero-links">
-                <a class="pill secondary" href="{{ route('about') }}">
-                    Our Story
-                </a>
-
-                <a class="pill" href="{{ route('collection') }}">
-                    Explore Collection
-                </a>
-            </div>
+    <section class="hero {{ $settings['hero_image'] ? 'hero-with-image' : '' }}">
+        <div class="hero-copy">
+            <p class="eyebrow">{{ $settings['hero_eyebrow'] }}</p>
+            <h1>{!! nl2br(e($settings['hero_title'])) !!}</h1>
+            <p class="hero-description">{{ $settings['hero_description'] }}</p>
+            <div class="hero-actions"><a class="text-link" href="{{ route('about') }}">Our Story</a><a class="button" href="{{ route('collection') }}">Explore Collection <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="hero-art" aria-label="Inspirasi gaya YN Hijab Fashion">
+            <div class="hero-orbit"></div>
+            <img class="hero-main-photo" src="{{ $settings['hero_image'] && str_starts_with($settings['hero_image'], 'images/') ? asset($settings['hero_image']) : ($settings['hero_image'] ? asset('storage/'.$settings['hero_image']) : asset('images/yn/yn14.jpeg')) }}" alt="Inspirasi koleksi {{ $settings['brand_name'] }}">
+            <img class="hero-small-photo" src="{{ asset('images/yn/yn15.jpeg') }}" alt="Detail gaya YN Hijab Fashion">
+            <div class="hero-note">MADE FOR<br>YOUR EVERYDAY</div>
+            <span class="hero-flower" aria-hidden="true">✳</span>
         </div>
     </section>
 
-    <!-- COLLECTION -->
-    <section class="section collection">
+    @if(($settings['show_collection'] ?? '1') === '1')
+    <section class="section collection" id="collection">
         <div class="section-heading">
-            <div class="eyebrow">OUR COLLECTION</div>
+            <p class="eyebrow">Our Collection</p>
             <h2>Featured Products</h2>
-            <p>Koleksi hijab pilihan dengan kualitas terbaik.</p>
-
-            <div class="count">
-                {{ isset($products) ? $products->count() : 0 }}
-                koleksi tersedia
-            </div>
+            <p>Koleksi hijab pilihan dengan kualitas terbaik</p>
         </div>
-
-        <div class="products">
-            @forelse(($products ?? collect()) as $product)
-
-                <article class="product">
-
-                    @if(!empty($product->image))
-                        <img
-                            src="{{ asset('storage/' . $product->image) }}"
-                            alt="{{ $product->name ?? 'Produk Yn Hijab Fashion' }}"
-                            loading="lazy"
-                        >
-                    @else
-                        <div class="placeholder">
-                            Yn Hijab Fashion
+        @php
+            $featured = $products->sortByDesc(fn ($item) => (int) $item->best_seller)->take(3);
+            $defaults = [
+                ['name' => 'Voal Premium', 'price' => 55000, 'image' => 'yn1.jpeg'],
+                ['name' => 'Bella Square', 'price' => 45000, 'image' => 'yn2.jpeg'],
+                ['name' => 'Pashmina Ceruty', 'price' => 65000, 'image' => 'yn3.jpeg'],
+            ];
+        @endphp
+        <div class="product-grid">
+            @if($featured->isNotEmpty())
+                @foreach($featured as $index => $product)
+                    @php $fallback = $defaults[$index] ?? $defaults[0]; @endphp
+                    <article class="product-card">
+                        <a class="product-image" href="{{ route('collection') }}">
+                            <img src="{{ $product->image ? asset('storage/'.$product->image) : asset('images/yn/'.$fallback['image']) }}" alt="{{ $product->name }}">
+                            @if($product->best_seller)<span class="best-seller-badge">Best Seller</span>@endif
+                            <span class="image-shade"></span><span class="product-view">Lihat produk ↗</span>
+                        </a>
+                        <div class="product-info">
+                            <div><h3>{{ $product->name }}</h3><p>Rp {{ number_format($product->price, 0, ',', '.') }}</p></div>
                         </div>
-                    @endif
-
-                    <div class="product-details">
-
-                        <div class="look">
-                            {{ $product->category ?: 'YN COLLECTION' }}
+                    </article>
+                @endforeach
+            @else
+                @foreach($defaults as $product)
+                    <article class="product-card">
+                        <a class="product-image" href="{{ route('collection') }}">
+                            <img src="{{ asset('images/yn/'.$product['image']) }}" alt="{{ $product['name'] }}">
+                            <span class="image-shade"></span><span class="product-view">Lihat produk ↗</span>
+                        </a>
+                        <div class="product-info">
+                            <div><h3>{{ $product['name'] }}</h3><p>Rp {{ number_format($product['price'], 0, ',', '.') }}</p></div>
                         </div>
-
-                        <h3>
-                            {{ $product->name ?? $product->title ?? 'Koleksi Fashion' }}
-                        </h3>
-
-                        <p>
-                            {{ $product->description ?: 'Koleksi pilihan Yn Hijab Fashion.' }}
-                        </p>
-
-                        @if(isset($product->price))
-                            <div class="price">
-                                Rp {{ number_format((float) $product->price, 0, ',', '.') }}
-                            </div>
-                        @endif
-
-                    </div>
-                </article>
-
-            @empty
-
-                <div class="empty">
-                    <div style="font-size: 38px;">♡</div>
-
-                    <h3>Our Collection Is Coming</h3>
-
-                    <p>
-                        Koleksi Yn Hijab Fashion akan ditampilkan di sini.
-                        Silakan kunjungi kembali untuk melihat koleksi terbaru kami.
-                    </p>
-                </div>
-
-            @endforelse
+                    </article>
+                @endforeach
+            @endif
         </div>
+        <style>
+            .best-seller-badge{position:absolute;top:12px;left:12px;z-index:2;padding:7px 12px;border-radius:20px;background:#ee9299;color:#26191b;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+        </style>
     </section>
+    @endif
 
-    <!-- BENEFITS -->
-    <section class="section benefits">
-
-        <div class="benefits-heading">
-            <div class="eyebrow">WHY CHOOSE US</div>
+    @if(($settings['show_why_us'] ?? '1') === '1')
+    <section class="section difference" id="why-us">
+        <div class="section-heading">
+            <p class="eyebrow">Why Choose Us</p>
             <h2>Experience The Difference</h2>
         </div>
-
-        <div class="benefits-grid">
-
-            <article class="benefit-card">
-                <div class="benefit-icon">♡</div>
-                <h3>Premium Quality</h3>
-                <p>Menggunakan bahan pilihan yang nyaman dipakai.</p>
-            </article>
-
-            <article class="benefit-card">
-                <div class="benefit-icon">✿</div>
-                <h3>Elegant Design</h3>
-                <p>Desain modern dan elegan untuk setiap kesempatan.</p>
-            </article>
-
-            <article class="benefit-card">
-                <div class="benefit-icon">☻</div>
-                <h3>Friendly Service</h3>
-                <p>Kami siap membantu dengan pelayanan yang ramah.</p>
-            </article>
-
-            <article class="benefit-card">
-                <div class="benefit-icon">✧</div>
-                <h3>Everyday Comfort</h3>
-                <p>Kenyamanan untuk menemani aktivitas sehari-hari.</p>
-            </article>
-
+        @php
+            $features = [
+                ['title' => 'Premium Quality', 'text' => 'Menggunakan bahan pilihan yang nyaman dipakai.', 'image' => 'yn4.jpeg'],
+                ['title' => 'Elegant Design', 'text' => 'Desain modern dan elegan untuk setiap kesempatan.', 'image' => 'yn5.jpeg'],
+                ['title' => 'Friendly Service', 'text' => 'Kami siap membantu dengan pelayanan yang ramah.', 'image' => 'yn6.jpeg'],
+                ['title' => 'Made with Love', 'text' => 'Setiap detail dipilih dengan penuh perhatian.', 'image' => 'yn7.jpeg'],
+            ];
+        @endphp
+        <div class="feature-grid">
+            @foreach($features as $feature)
+                <article class="feature-card">
+                    <img src="{{ asset('images/yn/'.$feature['image']) }}" alt="">
+                    <div class="feature-copy"><h3>{{ $feature['title'] }}</h3><p>{{ $feature['text'] }}</p></div>
+                </article>
+            @endforeach
         </div>
     </section>
+    @endif
 
+    @if(($settings['show_about'] ?? '1') === '1')
+    <section class="section about-section" id="about">
+        <div class="about-photo"><img src="{{ !empty($contents['profile']->image) ? (str_starts_with($contents['profile']->image, 'images/') ? asset($contents['profile']->image) : asset('storage/'.$contents['profile']->image)) : asset('images/yn/yn16.jpeg') }}" alt="Cerita di balik YN Hijab Fashion"></div>
+        <div class="about-copy">
+            <p class="eyebrow">About Us</p>
+            <h2>{{ $contents['profile']->title ?? 'Crafting Confidence, One Thread at a Time' }}</h2>
+            <p>{{ $contents['profile']->body ?? 'Setiap perempuan punya cara istimewa untuk bersinar. Kami menghadirkan hijab yang menyatukan kenyamanan, kualitas, dan keanggunan agar kamu selalu percaya diri dalam setiap langkah.' }}</p>
+        </div>
+    </section>
+    @endif
+
+    @if(($settings['show_lookbook'] ?? '1') === '1')
+    <section class="section lookbook-section" id="lookbook">
+        <div class="lookbook-copy">
+            <p class="eyebrow">Style Journal</p>
+            <h2>Wear Your<br>Kind of Grace</h2>
+            <p>Inspirasi sederhana untuk menemani hari-hari yang berarti.</p>
+        </div>
+        <div class="lookbook-photos">
+            <img src="{{ asset('images/yn/yn17.jpeg') }}" alt="Inspirasi lookbook YN">
+            <img src="{{ asset('images/yn/yn18.jpeg') }}" alt="Gaya hijab untuk keseharian">
+        </div>
+    </section>
+    @endif
+
+    @if(($settings['show_gallery'] ?? '1') === '1')
+    <section class="section gallery-section" id="gallery">
+        <div class="section-heading">
+            <p class="eyebrow">A Little Inspiration</p><h2>Moments in YN</h2><p>Gaya dan cerita dari keseharian kami.</p>
+        </div>
+        <div class="gallery-grid">
+            @foreach(['yn8.jpeg','yn9.jpeg','yn10.jpeg','yn11.jpeg','yn12.jpeg','yn13.jpeg'] as $photo)
+                <a href="{{ route('collection') }}"><img src="{{ asset('images/yn/'.$photo) }}" alt="Inspirasi YN Hijab Fashion"></a>
+            @endforeach
+        </div>
+    </section>
+    @endif
+
+    @if(($settings['show_owner'] ?? '1') === '1')
+    <section class="section owner-section" id="owner">
+        @php($owner = $contents['owner'] ?? null)
+        <div class="owner-photo"><img src="{{ $owner && $owner->image ? (str_starts_with($owner->image, 'images/') ? asset($owner->image) : asset('storage/'.$owner->image)) : asset('images/yn/yn19.jpeg') }}" alt="{{ $owner->title ?? 'Pemilik YN Hijab Fashion' }}"></div>
+        <div class="owner-copy">
+            <p class="eyebrow">Meet The Owner</p>
+            <h2>{{ $owner->title ?? 'A Brand with a Personal Touch' }}</h2>
+            <p>{{ $owner->body ?? 'YN Hijab Fashion berawal dari kecintaan pada gaya yang anggun dan nyaman. Terima kasih sudah menjadi bagian dari perjalanan kecil kami.' }}</p>
+        </div>
+    </section>
+    @endif
+
+    @if(($settings['show_contact'] ?? '1') === '1')
+    <section class="contact-section" id="contact">
+        @php($contactIntro = $contents['contact_intro'] ?? null)
+        <p class="eyebrow">{{ $contactIntro->subtitle ?? 'Let\'s Connect' }}</p><h2>{{ $contactIntro->title ?? 'Temukan gaya nyamanmu.' }}</h2>
+        <p>{{ $contactIntro->body ?? 'Punya pertanyaan atau ingin memesan? Kami senang mendengar darimu.' }}</p>
+    </section>
+    @endif
 </main>
 
-<!-- FOOTER -->
-<footer class="contact">
-
-    <div class="footer-grid">
-
-        <div class="footer-brand">
-            <h2>Yn Hijab Fashion</h2>
-
-            <p>
-                Elegance in Every Thread.<br>
-                Premium hijab crafted for confidence and comfort.
-            </p>
-        </div>
-
-        <div class="footer-column">
-            <h3>Quick Links</h3>
-
-            <a href="{{ route('home') }}">Home</a>
-            <a href="{{ route('about') }}">About</a>
-            <a href="{{ route('collection') }}">Collection</a>
-            <a href="{{ route('why-us') }}">Why Us</a>
-            <a href="{{ route('contact') }}">Contact</a>
-        </div>
-
-        <div class="footer-column">
-            <h3>Follow Us</h3>
-
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
-                Instagram ↗
-            </a>
-
-            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">
-                TikTok ↗
-            </a>
-
-            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">
-                WhatsApp ↗
-            </a>
-        </div>
-
-        <div class="footer-column">
-            <h3>Contact</h3>
-
-            <p>
-                Hubungi kami melalui media sosial
-                untuk informasi lebih lanjut tentang Yn Hijab Fashion.
-            </p>
-        </div>
-
-    </div>
-
-    <div class="copyright">
-        © {{ date('Y') }} Yn Hijab Fashion. All Rights Reserved.
-    </div>
-
+<footer class="site-footer">
+    <p>© {{ date('Y') }} {{ $settings['brand_name'] }}. Made with care.</p>
 </footer>
-
+<script src="{{ asset('js/profile.js') }}"></script>
 </body>
 </html>

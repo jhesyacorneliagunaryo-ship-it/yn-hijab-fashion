@@ -53,6 +53,10 @@
             gap: 20px;
         }
         .field { margin-bottom: 21px; }
+        .checkbox-row { display: flex; align-items: flex-start; gap: 11px; padding: 14px; border: 1px solid #e8d4d0; border-radius: 12px; background: #fffaf8; }
+        .checkbox-row input { width: 18px; height: 18px; margin: 1px 0 0; flex: 0 0 auto; accent-color: #ee9299; }
+        .checkbox-row label { margin: 0; cursor: pointer; }
+        .checkbox-row small { display: block; margin-top: 5px; color: #796664; font-weight: 400; }
         label {
             display: block;
             font-size: 13px;
@@ -121,7 +125,7 @@
 
 <main>
     <div class="eyebrow">ADMIN COLLECTION</div>
-    <h1>Tambah Produk Baru.</h1>
+    <h1>{{ $product->exists ? 'Edit Produk.' : 'Tambah Produk Baru.' }}</h1>
     <p class="intro">Tambahkan koleksi terbaru agar pengunjung dapat melihatnya di halaman utama.</p>
 
     <div class="form-card">
@@ -136,13 +140,14 @@
             </div>
         @endif
 
-        <form action="/admin/products" method="POST" enctype="multipart/form-data">
+        <form action="{{ $product->exists ? route('admin.products.update', $product) : url('/admin/products') }}" method="POST" enctype="multipart/form-data">
             @csrf
+            @if($product->exists) @method('PUT') @endif
 
             <div class="field">
                 <label for="name">Nama Produk *</label>
                 <input id="name" type="text" name="name"
-                       value="{{ old('name') }}"
+                       value="{{ old('name', $product->name) }}"
                        placeholder="Contoh: Pashmina Premium" required>
             </div>
 
@@ -151,14 +156,14 @@
                     <label for="price">Harga (Rp) *</label>
                     <input id="price" type="number" name="price"
                            min="0" step="0.01"
-                           value="{{ old('price') }}"
+                           value="{{ old('price', $product->price) }}"
                            placeholder="75000" required>
                 </div>
 
                 <div class="field">
                     <label for="category">Kategori</label>
                     <input id="category" type="text" name="category"
-                           value="{{ old('category') }}"
+                           value="{{ old('category', $product->category) }}"
                            placeholder="Pashmina, Segi Empat, dll.">
                 </div>
             </div>
@@ -166,18 +171,24 @@
             <div class="field">
                 <label for="description">Deskripsi Produk</label>
                 <textarea id="description" name="description"
-                          placeholder="Ceritakan bahan, warna, dan keunggulan produk...">{{ old('description') }}</textarea>
+                          placeholder="Ceritakan bahan, warna, dan keunggulan produk...">{{ old('description', $product->description) }}</textarea>
+            </div>
+
+            <div class="field checkbox-row">
+                <input id="best_seller" type="checkbox" name="best_seller" value="1" @checked(old('best_seller', $product->best_seller))>
+                <label for="best_seller">Tandai sebagai Best Seller<small>Produk ini akan diprioritaskan di bagian koleksi dan ditampilkan dengan label Best Seller.</small></label>
             </div>
 
             <div class="field">
                 <label for="image">Foto Produk</label>
+                @if($product->image)<img src="{{ asset('storage/'.$product->image) }}" alt="Foto {{ $product->name }}" style="display:block;max-width:180px;border-radius:12px;margin:8px 0">@endif
                 <input id="image" type="file" name="image"
                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
                 <p class="hint">Format JPG, PNG, atau WEBP. Ukuran maksimal 2 MB.</p>
             </div>
 
             <div class="actions">
-                <button type="submit" class="btn primary">Simpan Produk ↗</button>
+                <button type="submit" class="btn primary">{{ $product->exists ? 'Simpan Perubahan ↗' : 'Simpan Produk ↗' }}</button>
                 <a href="/admin/products" class="btn secondary">Batal</a>
             </div>
         </form>

@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff9d9d">
     <title>About Us | Yn Hijab Fashion</title>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -16,14 +17,14 @@
         }
 
         :root {
-            --pink-bg: #fff5f3;
-            --pink-soft: #ffe4e3;
-            --pink-medium: #f5c9ca;
-            --pink-dark: #d8a0a6;
-            --pink-hover: #c88791;
-            --text: #332526;
-            --muted: #806c6d;
-            --white: #ffffff;
+            --pink-bg: #ffd8d8;
+            --pink-soft: #fff0ef;
+            --pink-medium: #f9c2c3;
+            --pink-dark: #713b43;
+            --pink-hover: #925660;
+            --text: #302323;
+            --muted: #704f52;
+            --white: #fff7f5;
         }
 
         html {
@@ -45,9 +46,9 @@
             align-items: center;
             gap: 20px;
             padding: 18px 7%;
-            background: rgba(255, 245, 243, 0.95);
+            background: rgba(255, 216, 216, 0.95);
             backdrop-filter: blur(12px);
-            border-bottom: 1px solid #f4dddd;
+            border-bottom: 1px solid #e9aaaa;
         }
 
         .logo {
@@ -81,7 +82,7 @@
         .story-heading {
             text-align: center;
             padding: 90px 7% 85px;
-            background: linear-gradient(135deg, #fff5f3, #ffe4e3);
+            background: linear-gradient(135deg, #ffd8d8, #ff9d9d);
         }
 
         .eyebrow {
@@ -163,7 +164,7 @@
             min-height: 175px;
             border-radius: 22px;
             background: var(--white);
-            border: 1px solid #f2dddd;
+            border: 1px solid #edc1c2;
             transition: .3s;
         }
 
@@ -183,7 +184,7 @@
 
         .journey-section {
             padding: 70px 9%;
-            background: #ffe4e3;
+            background: #fff0ef;
         }
 
         .journey-section > h2 {
@@ -243,8 +244,8 @@
             display: grid;
             place-items: center;
             border-radius: 25px;
-            background: linear-gradient(135deg, #f5c9ca, #ffe4e3);
-            color: #8b6666;
+            background: linear-gradient(135deg, #f9c2c3, #ffd8d8);
+            color: #713b43;
             font-family: 'Playfair Display', serif;
             font-size: 24px;
             text-align: center;
@@ -264,7 +265,7 @@
 
         footer {
             padding: 30px 7%;
-            background: #f5c9ca;
+            background: #ff9d9d;
             text-align: center;
             font-size: 13px;
             color: var(--text);
@@ -345,13 +346,73 @@
                 font-size: 12px;
             }
         }
-    </style>
+
+        /* Layout and colors matched to the supplied About page screenshots. */
+        :root {
+            --pink-bg: #ffdada;
+            --pink-soft: #ffdada;
+            --pink-medium: #ffbdbd;
+            --pink-dark: #ffbdbd;
+            --pink-hover: #ee9299;
+            --text: #26191b;
+            --muted: #26191b;
+            --white: #ffdada;
+        }
+        body { background: #ffdada; color: #26191b; }
+        header { padding: 12px 3%; background: #ffdada; border-bottom-color: #ffbdbd; }
+        nav a { padding: 8px 11px; }
+        nav a:hover, nav a.active { background: #ff9d9d; }
+        .story-heading { padding: 18px 7% 20px; background: #ffdada; }
+        .eyebrow { color: #26191b; }
+        .story-heading h1 { color: #000; margin: 12px 0; }
+        .story-heading p { color: #26191b; }
+        .vision-mission { gap: 10%; padding: 43px 5%; background: #ffbdbd; }
+        .info-card { min-height: 185px; padding: 18px; border-radius: 28px; background: #ffdada; box-shadow: none; }
+        .info-card h2 { color: #000; font-size: 30px; margin-bottom: 12px; }
+        .info-card p { color: #26191b; line-height: 1.35; }
+        .values-section { padding: 42px 2%; background: #ffdada; }
+        .section-title { color: #000; font-size: 31px; }
+        .section-description { color: #26191b; }
+        .values-grid { gap: 30px; margin-top: 40px; }
+        .value-card { min-height: 172px; padding: 30px 12px; border: 0; border-radius: 18px; background: #ffbdbd; }
+        .value-card:hover { background: #ffbdbd; }
+        .value-card h3 { color: #000; font-size: 29px; margin-top: 10px; }
+        .journey-section { padding: 36px 5%; background: #ffbdbd; }
+        .journey-section > h2 { color: #000; font-size: 31px; margin-bottom: 12px; }
+        .journey-list { max-width: 790px; }
+        .journey-item { gap: 10px; margin: 8px 0; padding: 2px; background: transparent; }
+        .year { flex-basis: 42px; height: 42px; background: #ffdada; color: #26191b; font-size: 12px; }
+        .journey-item h3 { color: #000; margin-bottom: 2px; }
+        .journey-item p { color: #26191b; font-size: 11px; line-height: 1.3; }
+        .who-section { grid-template-columns: .68fr 1fr; gap: 2.5%; padding: 28px 1.5% 40px; background: #ffdada; }
+        .who-image { min-height: 190px; height: 190px; padding: 15px; border-radius: 18px; background: #ffbdbd; color: #26191b; }
+        .who-image.has-image { padding: 0; overflow: hidden; }
+        .profile-image { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+        .who-content h2 { color: #000; font-size: 31px; margin: 8px 0; }
+        .who-content p { color: #26191b; font-size: 12px; line-height: 1.45; }
+        footer { min-height: 250px; padding: 20px 7%; display: flex; align-items: flex-end; justify-content: center; background: #ff9d9d; color: #26191b; }
+        @media (max-width: 760px) {
+            header { padding: 18px 5%; }
+            .story-heading { padding: 45px 6%; }
+            .vision-mission { grid-template-columns: 1fr; gap: 16px; padding: 38px 6%; }
+            .info-card { min-height: 0; padding: 24px; }
+            .values-section { padding: 45px 6%; }
+            .values-grid { gap: 13px; }
+            .value-card { min-height: 150px; padding: 25px 10px; }
+            .value-card h3 { font-size: 20px; }
+            .journey-section { padding: 36px 6%; }
+            .who-section { grid-template-columns: 1fr; gap: 20px; padding: 45px 6%; }
+            .who-image { height: 250px; }
+            footer { min-height: 0; padding: 25px; }
+        }
+</style>
+    <link rel="stylesheet" href="{{ asset('css/site-nav.css') }}">
 </head>
 
 <body>
 
 <header>
-    <a href="{{ route('home') }}" class="logo">Yn Hijab Fashion</a>
+    <a href="{{ route('home') }}" class="logo">{{ $siteSettings['brand_name'] }}</a>
 
     <nav>
         <a href="{{ route('home') }}">Home</a>
@@ -359,6 +420,7 @@
         <a href="{{ route('collection') }}">Collection</a>
         <a href="{{ route('why-us') }}">Why Us</a>
         <a href="{{ route('contact') }}">Contact</a>
+        <a href="{{ route('owner') }}">Owner</a>
     </nav>
 </header>
 
@@ -375,21 +437,13 @@
 
     <section class="vision-mission">
         <div class="info-card">
-            <h2>Our Vision</h2>
-            <p>
-                Menjadi brand hijab lokal yang dikenal karena
-                kualitas, keanggunan, dan pelayanan terbaik.
-            </p>
+            <h2>{{ $contents['vision']->title ?? 'Our Vision' }}</h2>
+            <p>{!! nl2br(e($contents['vision']->body ?? 'Menjadi brand hijab lokal yang dikenal karena kualitas, keanggunan, dan pelayanan terbaik.')) !!}</p>
         </div>
 
         <div class="info-card">
-            <h2>Our Mission</h2>
-            <p>
-                ✓ Menghadirkan hijab berkualitas.<br>
-                ✓ Memberikan pelayanan terbaik.<br>
-                ✓ Mengikuti tren fashion muslimah.<br>
-                ✓ Menjaga kepuasan pelanggan.
-            </p>
+            <h2>{{ $contents['mission']->title ?? 'Our Mission' }}</h2>
+            <p>{!! '✓ ' . str_replace("\n", '<br>✓ ', e($contents['mission']->body ?? "Menghadirkan hijab berkualitas.\nMemberikan pelayanan terbaik.\nMengikuti tren fashion muslimah.\nMenjaga kepuasan pelanggan.")) !!}</p>
         </div>
     </section>
 
@@ -463,21 +517,18 @@
     </section>
 
     <section class="who-section">
-        <div class="who-image">
-            Yn Hijab Fashion
+        <div class="who-image {{ !empty($contents['profile']->image) ? 'has-image' : '' }}">
+            @if(!empty($contents['profile']->image))
+                <img class="profile-image" src="{{ str_starts_with($contents['profile']->image, 'images/') ? asset($contents['profile']->image) : asset('storage/'.$contents['profile']->image) }}" alt="{{ $contents['profile']->title }}">
+            @else
+                Yn Hijab Fashion
+            @endif
         </div>
 
         <div class="who-content">
-            <div class="eyebrow">YN HIJAB FASHION</div>
-            <h2>Who We Are</h2>
-
-            <p>
-                YN Hijab Fashion menghadirkan hijab premium yang
-                menggabungkan kenyamanan, kualitas, dan desain elegan
-                untuk menemani setiap langkah muslimah Indonesia.
-                Kami percaya setiap perempuan berhak tampil percaya
-                diri dengan gaya yang sederhana namun berkelas.
-            </p>
+            <div class="eyebrow">{{ $contents['profile']->subtitle ?? 'YN HIJAB FASHION' }}</div>
+            <h2>{{ $contents['profile']->title ?? 'Who We Are' }}</h2>
+            <p>{!! nl2br(e($contents['profile']->body ?? 'YN Hijab Fashion menghadirkan hijab premium yang menggabungkan kenyamanan, kualitas, dan desain elegan untuk menemani setiap langkah muslimah Indonesia. Kami percaya setiap perempuan berhak tampil percaya diri dengan gaya yang sederhana namun berkelas.')) !!}</p>
         </div>
     </section>
 
